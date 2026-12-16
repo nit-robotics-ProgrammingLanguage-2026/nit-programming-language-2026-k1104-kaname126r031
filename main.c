@@ -1,30 +1,57 @@
 #include <stdio.h>
-
-void f(int *x, int *y)
+/* 2つの整数を交換する関数 */
+void swap_values(int *left_value, int *right_value)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temporary_value = *left_value;
+    *left_value = *right_value;
+    *right_value = temporary_value;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int element_count;
+    int numbers[100];
+    if (scanf("%d", &element_count) != 1)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
-        {
-            if (a[j] < a[k]) k = j;
-        }
-        if (k != i) f(&a[i], &a[k]);
+        return 0;
     }
-    for (i = 0; i < n; i++)
+    /* 配列を読み込む */
+    for (int input_index = 0; input_index < element_count; input_index++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+        scanf("%d", &numbers[input_index]);
+    }
+    /* 選択ソートで昇順に並べ替える */
+    for (int sorted_index = 0; sorted_index < element_count - 1; sorted_index++)
+    {
+        int minimum_index = sorted_index;
+
+        for (int search_index = sorted_index + 1;
+             search_index < element_count;
+             search_index++)
+        {
+            if (numbers[search_index] < numbers[minimum_index])
+            {
+                minimum_index = search_index;
+            }
+        }
+        if (minimum_index != sorted_index)
+        {
+            swap_values(
+                &numbers[sorted_index],
+                &numbers[minimum_index]
+            );
+        }
+    }
+    /* 並べ替え結果を出力する */
+    for (int output_index = 0;
+         output_index < element_count;
+         output_index++)
+    {
+        printf("%d", numbers[output_index]);
+        if (output_index < element_count - 1)
+        {
+            printf(" ");
+        }
     }
     printf("\n");
     return 0;
